@@ -23,3 +23,13 @@ Teks dibuat dari pengenalan suara otomatis, jadi bagian ini tidak pasti:
 - Terjemahan Indonesia dibuat dari teks Arab ini, bukan dari subtitel resmi.
 
 Kemungkinan masih ada dialog terlewat di detik 457, 557-560, 575-585 (belum ditambahkan).
+
+## Cara memasang dan deploy
+Dari mesin yang punya proyek `kartun-arab` dan Vercel CLI yang sudah login:
+
+```bash
+./terapkan.sh /jalur/ke/proyek-kartun-arab        # salin 2 file data lalu `vercel --prod`
+./terapkan.sh /jalur/ke/proyek-kartun-arab --tanpa-deploy   # hanya salin
+```
+Skrip mencari `spongebob-patrick-lissayn.0.json` di proyek, menyimpan cadangan file lama di `cadangan-asli/` (di luar proyek),
+mengecek hash salinan, lalu deploy. Bila ada masalah, `vercel rollback` atau salin kembali file dari `cadangan-asli/`.
